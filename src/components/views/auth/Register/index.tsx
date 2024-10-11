@@ -44,6 +44,7 @@ const RegisterView = () => {
       title="Register"
       link="/auth/login"
       linkText="Already have an account? Sign in "
+      error={error}
     >
       <form onSubmit={handleSubmit}>
         <Input label="Email" name="email" type="email" />
