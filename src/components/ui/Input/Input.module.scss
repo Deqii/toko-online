@@ -8,5 +8,8 @@
     margin-top: 5px;
     border: none;
     outline: none;
+    &:disabled {
+      opacity: 0.7;
+    }
   }
 }

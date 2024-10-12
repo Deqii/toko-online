@@ -23,10 +23,7 @@ const authOptions: NextAuthOptions = {
           password: string;
         };
 
-        console.log(email);
-
         const user: any = await signIn(email);
-        console.log(user);
         if (user) {
           const passwordConfirm = await compare(password, user.password);
           if (passwordConfirm) {

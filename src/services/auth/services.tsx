@@ -48,7 +48,16 @@ export const signIn = async (email: string) => {
   }
 };
 
-export async function loginWithGoogle(data: any, callback: Function) {
+export async function loginWithGoogle(
+  data: {
+    email: string;
+    role?: string;
+    password?: string;
+    createdAt?: Date;
+    updatedAt?: Date;
+  },
+  callback: Function
+) {
   // mencari email yang diinputkan pada database
   const user = await retrieveDataByField("users", "email", data.email);
 
@@ -56,6 +65,9 @@ export async function loginWithGoogle(data: any, callback: Function) {
     callback(user[0]);
   } else {
     data.role = "member";
+    data.createdAt = new Date();
+    data.updatedAt = new Date();
+    data.password = "";
 
     addData("users", data, (result: boolean) => {
       if (result) {

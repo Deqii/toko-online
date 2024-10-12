@@ -24,16 +24,16 @@ const Sidebar = ({ lists }: Proptypes) => {
             <Link
               href={list.url}
               key={index}
-              className={`${styles.sidebar__top__lists_item} ${
+              className={`${styles.sidebar__top__lists__item} ${
                 pathname === list.url
-                  ? styles.sidebar__top__lists_item__active
+                  ? styles.sidebar__top__lists__item__active
                   : ""
               }`}
             >
               <i className={`bx ${list.icon}`} />
-              <div className={styles.sidebar__top__lists_item__title}>
+              <h4 className={styles.sidebar__top__lists__item__title}>
                 {list.title}
-              </div>
+              </h4>
             </Link>
           ))}
         </div>
@@ -43,7 +43,7 @@ const Sidebar = ({ lists }: Proptypes) => {
           type="button"
           variant="secondary"
           onClick={() => signOut()}
-          className={styles.button}
+          className={styles.sidebar__bottom__button}
         >
           Logout
         </Button>

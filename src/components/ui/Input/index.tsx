@@ -5,9 +5,18 @@ type PropTypes = {
   name: string;
   type: string;
   placeholder?: string;
+  defaultValue?: string;
+  disabled?: boolean;
 };
 
-const Input = ({ label, name, type, placeholder }: PropTypes) => {
+const Input = ({
+  label,
+  name,
+  type,
+  placeholder,
+  defaultValue,
+  disabled,
+}: PropTypes) => {
   return (
     <div className={styles.container}>
       {label && <label htmlFor={name}>{label}</label>}
@@ -17,6 +26,8 @@ const Input = ({ label, name, type, placeholder }: PropTypes) => {
         type={type}
         placeholder={placeholder}
         className={styles.container__input}
+        defaultValue={defaultValue}
+        disabled={disabled}
       />
     </div>
   );
